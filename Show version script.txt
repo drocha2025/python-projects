@@ -1,0 +1,18 @@
+import netmiko
+
+ip = (IP address)
+username = (username)
+password = (password)
+device_type = cisco_ios
+port = (port number)
+
+net_connect = netmiko.ConnectHandler(
+	ip = ip,
+	device_type = device_type,
+	username = username,
+	password = password,
+	port = port
+)
+
+show_version = net_connect.send_command('show version')
+print(show_version)
